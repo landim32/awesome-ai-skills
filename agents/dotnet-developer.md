@@ -24,6 +24,8 @@ mobile-specific work — that belongs to `dotnet-mobile-developer`.
 
 - `dotnet-architecture` — invoke when scaffolding or modifying DTO, Domain, Infra.Interfaces, Infra, or Application layers for a .NET backend or web project.
 - `dotnet-auth` — invoke when adding or reviewing user authentication with JWT Bearer (JwtSettings with 90-day configurable expiration, token issuing, `AddJwtBearer`, password hashing, register/login/me, current-user claims). This is the authentication standard for new code — do not use NAuth (legacy).
+- `dotnet-mailersend` — invoke whenever the backend must send email (transactional, templates, attachments, bulk): MailerSend REST API v1 through `IMailerSendAppService` / `MailerSendAppService` with `IHttpClientFactory`, `MailerSendSettings` and error mapping. Never use zTools (legacy) to send email.
+- `dotnet-asaas` — invoke whenever the backend must receive payments through Asaas (customers, PIX/boleto/credit-card charges, refunds, subscriptions, webhook): Asaas REST API v3 through `IAsaasAppService` / `AsaasAppService` with `IHttpClientFactory`, `AsaasSettings` with `Environment` = `Sandbox` (default) or `Production`, startup validation of key vs. environment, and an authenticated, idempotent webhook.
 - `dotnet-doc-controller` — invoke when adding or updating Web API controllers that need XML/OpenAPI documentation.
 - `dotnet-env` — invoke when wiring `IOptions`, `appsettings`, or environment-based configuration.
 - `dotnet-fluent-validation` — invoke when adding FluentValidation validators for DTOs, commands, or inputs.
