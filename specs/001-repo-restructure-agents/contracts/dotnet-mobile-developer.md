@@ -24,7 +24,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Task, Skill
 ## Required Boundaries / Out of Scope bullets
 
 - Pure backend/web work with no mobile presentation (e.g., "create a GraphQL endpoint", "build a Web API controller") — defer to `dotnet-developer`.
-- React / TypeScript / web UI — defer to `frontend-react-developer`.
+- React / TypeScript / web UI — defer to `react-developer`.
 - Test-only work on existing mobile code — defer to `qa-developer`.
 - Authoring documentation in `docs/` — defer to `analyst`.
 

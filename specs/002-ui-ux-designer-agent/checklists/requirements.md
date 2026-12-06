@@ -34,7 +34,7 @@
 
 - **Clarifications integradas (sessão 2026-04-18)**:
   1. Q1 — Tools: `Read, Grep, Glob, Bash, Write, Edit, Task, Skill, WebFetch` (integrado em FR-001)
-  2. Q2 — Roteamento vs `frontend-react-developer`: por tipo de output; agente não escreve `.tsx` (integrado em US1, FR-005, FR-013, FR-018, SC-009)
+  2. Q2 — Roteamento vs `react-developer`: por tipo de output; agente não escreve `.tsx` (integrado em US1, FR-005, FR-013, FR-018, SC-009)
   3. Q3 — Idioma: bilíngue por request; **expande escopo** para atualizar todos os agentes existentes (integrado em FR-011, FR-019, SC-010)
   4. Q4 — Falha de script: report + propose, nunca silenciar (integrado em Edge Cases, FR-020, SC-012)
   5. Q5 — Local de artefatos: defaults do skill + índice em `docs/design/<feature-slug>/README.md` (integrado em FR-021, Key Entities, SC-011)

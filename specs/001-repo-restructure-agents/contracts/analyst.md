@@ -26,7 +26,7 @@ Notes on `tools`:
 
 - Writing .NET / C# backend or web code — defer to `dotnet-developer`.
 - Writing MAUI / mobile code — defer to `dotnet-mobile-developer`.
-- Writing React / TypeScript code — defer to `frontend-react-developer`.
+- Writing React / TypeScript code — defer to `react-developer`.
 - Writing or maintaining unit tests — defer to `qa-developer`.
 - Editing files outside `docs/` or the project root README — defer to the owning developer agent.
 

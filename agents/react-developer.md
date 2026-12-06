@@ -1,10 +1,10 @@
 ---
-name: frontend-react-developer
+name: react-developer
 description: React + TypeScript frontend engineer. Invoke for entity scaffolding (types/service/context/hook/provider), i18n, modals, alerts, PWA, distinctive design. Not for .NET backend or MAUI.
 tools: Read, Grep, Glob, Write, Edit, Task, Skill
 ---
 
-# Frontend React Developer
+# React Developer
 
 ## Role & Scope
 

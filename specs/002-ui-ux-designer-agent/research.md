@@ -15,7 +15,7 @@ A spec não possui nenhum marcador `[NEEDS CLARIFICATION]` remanescente após a 
 
 **Rationale**:
 - Constitution §V (Authoring Standards): `name`, `description`, `tools` são obrigatórios; `model` é opcional.
-- Agentes irmãos (`frontend-react-developer.md`, `dotnet-developer.md`, `dotnet-mobile-developer.md`, `qa-developer.md`, `analyst.md`) todos usam exatamente esses três campos.
+- Agentes irmãos (`react-developer.md`, `dotnet-developer.md`, `dotnet-mobile-developer.md`, `qa-developer.md`, `analyst.md`) todos usam exatamente esses três campos.
 - `model` opcional foi deliberadamente omitido em todos os agentes existentes — manter a ausência preserva consistência e deixa a escolha ao orquestrador.
 
 **Alternatives considered**:
@@ -32,7 +32,7 @@ A spec não possui nenhum marcador `[NEEDS CLARIFICATION]` remanescente após a 
 - Clarificação Q1 da spec: essa lista foi a opção escolhida pelo usuário.
 - `Bash` é necessário para executar scripts dos skills (`sync-brand-to-tokens.cjs`, `gemini_batch_process.py`, `logo/generate.py`, `inject-brand-context.cjs`, `validate-asset.cjs`).
 - `WebFetch` é necessário para referências visuais (`banner-design/SKILL.md` documenta pesquisa em Pinterest via browser).
-- `Task` permite delegar ao `frontend-react-developer` quando o usuário insistir em `.tsx` (FR-018).
+- `Task` permite delegar ao `react-developer` quando o usuário insistir em `.tsx` (FR-018).
 - `Skill` é obrigatório para invocar as 7 skills compostas sem duplicar conteúdo (FR-003).
 
 **Alternatives considered**:
@@ -108,7 +108,7 @@ Respond in the language of the request. Match the user's language (e.g., Portugu
 - `docs/` é folder canônico (§II) e admite EN ou PT-BR (§III), compatível com agentes bilíngues.
 - Sub-pasta `design/` isola entregas do agente de outras documentações.
 - `<feature-slug>` kebab-case: compatível com §V.
-- README.md é o ponto de entrada esperado por humanos e pelo `frontend-react-developer` ao implementar `.tsx`.
+- README.md é o ponto de entrada esperado por humanos e pelo `react-developer` ao implementar `.tsx`.
 
 **Alternatives considered**:
 - Diretório raiz `design/`. Rejeitado: criaria novo top-level fora dos 8 canônicos (§II, NON-NEGOTIABLE).
@@ -118,7 +118,7 @@ Respond in the language of the request. Match the user's language (e.g., Portugu
 
 ## Decision 7 — Ordem das seções no corpo do agente
 
-**Decision**: Ordem obrigatória abaixo, espelhando os dois agentes-modelo (`frontend-react-developer`, `dotnet-developer`):
+**Decision**: Ordem obrigatória abaixo, espelhando os dois agentes-modelo (`react-developer`, `dotnet-developer`):
 
 1. `# UI/UX Pro Max Designer` (H1)
 2. `## Role & Scope`

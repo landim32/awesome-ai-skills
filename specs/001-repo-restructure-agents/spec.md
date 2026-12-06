@@ -12,7 +12,7 @@
   - **.NET Mobile Developer** — behavior grounded in the `maui-architecture`
     skill plus the shared backend `dotnet-*` skills, covering mobile apps
     (MAUI).
-  - **Frontend React Developer** — behavior grounded in the `react-*` and
+  - **React Developer** — behavior grounded in the `react-*` and
     `frontend-design` skills.
   - **QA Developer** — behavior grounded in the testing skills.
   - **Analyst** — the agent responsible for authoring all project
@@ -133,10 +133,10 @@ aligned with those skills.
 
 ---
 
-### User Story 3 - Frontend React Developer agent available (Priority: P2)
+### User Story 3 - React Developer agent available (Priority: P2)
 
 As a developer working on frontend tickets, I want to invoke a
-`frontend-react-developer` agent that understands the project's React +
+`react-developer` agent that understands the project's React +
 TypeScript architecture conventions and the team's design aesthetic so that
 I get frontend output that matches both structural and visual standards.
 
@@ -144,7 +144,7 @@ I get frontend output that matches both structural and visual standards.
 (Principle IV). A unified frontend agent shortens the path from ticket to
 aligned implementation.
 
-**Independent Test**: Opening `agents/frontend-react-developer.md` shows a
+**Independent Test**: Opening `agents/react-developer.md` shows a
 compliant definition file whose behavior composes the `react-architecture`,
 `react-arch`, `react-alert`, `react-modal`, `add-react-i18n`, and
 `frontend-design` skills. A sample request (e.g., "scaffold a new entity
@@ -154,7 +154,7 @@ declared in `react-architecture`.
 **Acceptance Scenarios**:
 
 1. **Given** the `agents/` folder exists, **When** the agent definition is
-   created, **Then** it lives at `agents/frontend-react-developer.md` with
+   created, **Then** it lives at `agents/react-developer.md` with
    compliant frontmatter.
 2. **Given** a scaffolding request, **When** the agent responds, **Then** it
    follows the creation order and rules defined in `react-architecture`
@@ -360,7 +360,7 @@ declared in `maui-architecture`.
   the Claude Code native agent convention. No per-agent subfolder is used.
   Agent files MUST be:
   `agents/dotnet-developer.md`, `agents/dotnet-mobile-developer.md`,
-  `agents/frontend-react-developer.md`, `agents/qa-developer.md`,
+  `agents/react-developer.md`, `agents/qa-developer.md`,
   `agents/analyst.md`.
 - **FR-009**: Each agent definition file MUST carry YAML frontmatter with
   these MANDATORY fields: `name` (kebab-case, matching filename), a
@@ -385,7 +385,7 @@ declared in `maui-architecture`.
   `dotnet-fluent-validation`, `dotnet-env`, and `dotnet-test`. Backend/web
   concerns that do not touch the mobile presentation layer are out of
   scope and belong to the `dotnet-developer` agent.
-- **FR-013**: The **Frontend React Developer** agent MUST compose these
+- **FR-013**: The **React Developer** agent MUST compose these
   existing skills: `react-architecture`, `react-arch`, `react-alert`,
   `react-modal`, `add-react-i18n`, and `frontend-design`.
 - **FR-014**: The **QA Developer** agent MUST compose the `dotnet-test`
@@ -446,7 +446,7 @@ declared in `maui-architecture`.
   is unchanged.
 - **SC-003**: All five required agents exist at exactly these paths:
   `agents/dotnet-developer.md`, `agents/dotnet-mobile-developer.md`,
-  `agents/frontend-react-developer.md`, `agents/qa-developer.md`,
+  `agents/react-developer.md`, `agents/qa-developer.md`,
   `agents/analyst.md`.
 - **SC-004**: Each agent definition's mandatory frontmatter fields
   (`name`, `description`, `tools`) are present and well-formed per the

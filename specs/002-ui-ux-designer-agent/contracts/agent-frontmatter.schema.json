@@ -30,7 +30,7 @@
   "examples": [
     {
       "name": "ui-ux-pro-max-designer",
-      "description": "UI/UX designer agent. Invoke for design direction, tokens, mockups, component specs, banners, slides, logos, CIP. Does NOT write .tsx React code — defers to frontend-react-developer.",
+      "description": "UI/UX designer agent. Invoke for design direction, tokens, mockups, component specs, banners, slides, logos, CIP. Does NOT write .tsx React code — defers to react-developer.",
       "tools": "Read, Grep, Glob, Bash, Write, Edit, Task, Skill, WebFetch"
     }
   ]

@@ -81,7 +81,7 @@ Mapping (per agent):
 |-------|---------------------------------------|---------------|
 | `dotnet-developer` | Read, Grep, Glob, Bash, Write, Edit, Task (from `dotnet-architecture`, `dotnet-test`) | `Read, Grep, Glob, Bash, Write, Edit, Task, Skill` |
 | `dotnet-mobile-developer` | Same as backend skills + MAUI (Read, Grep, Glob, Bash, Write, Edit, Task) | `Read, Grep, Glob, Bash, Write, Edit, Task, Skill` |
-| `frontend-react-developer` | Read, Grep, Glob, Write, Edit, Task (React skills) | `Read, Grep, Glob, Write, Edit, Task, Skill` |
+| `react-developer` | Read, Grep, Glob, Write, Edit, Task (React skills) | `Read, Grep, Glob, Write, Edit, Task, Skill` |
 | `qa-developer` | Read, Grep, Glob, Bash, Write, Edit, Task (from `dotnet-test`) | `Read, Grep, Glob, Bash, Write, Edit, Task, Skill` |
 | `analyst` | Read, Write, Edit, Glob, Grep, Bash, Task (from `doc-manager`, `readme-generator`, `mermaid-chart`) | `Read, Write, Edit, Glob, Grep, Task, Skill` (no `Bash` — doc authoring does not need shell) |
 

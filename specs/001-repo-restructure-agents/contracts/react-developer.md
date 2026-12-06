@@ -1,13 +1,13 @@
-# Contract — `frontend-react-developer`
+# Contract — `react-developer`
 
 **Schema**: see [agent-schema.md](./agent-schema.md).
-**File**: `agents/frontend-react-developer.md`
+**File**: `agents/react-developer.md`
 
 ## Frontmatter values
 
 ```yaml
 ---
-name: frontend-react-developer
+name: react-developer
 description: Expert React + TypeScript frontend engineer. Invoke for entity module scaffolding (types/service/context/hook/provider), i18n setup, modal/alert patterns, and distinctive design work. Not for .NET backend or MAUI mobile.
 tools: Read, Grep, Glob, Write, Edit, Task, Skill
 ---

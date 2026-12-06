@@ -22,7 +22,7 @@ description: "Task list for implementing ui-ux-pro-max-designer agent"
 This feature is documentation-only (AI artifact authoring). All paths are absolute-from-repo-root Windows-style as used in the repo, but forward slashes are accepted.
 
 - Agent file (new): `agents/ui-ux-pro-max-designer.md`
-- Sibling agents (modify only `## Output Language`): `agents/frontend-react-developer.md`, `agents/dotnet-developer.md`, `agents/dotnet-mobile-developer.md`, `agents/qa-developer.md`, `agents/analyst.md`
+- Sibling agents (modify only `## Output Language`): `agents/react-developer.md`, `agents/dotnet-developer.md`, `agents/dotnet-mobile-developer.md`, `agents/qa-developer.md`, `agents/analyst.md`
 - Contracts (read-only inputs): `specs/002-ui-ux-designer-agent/contracts/agent-frontmatter.schema.json`, `.../output-language.snippet.md`, `.../attribution.snippet.md`
 - Runtime deliveries (NOT created in this PR; agent creates per-feature in runtime): `docs/design/<feature-slug>/README.md`
 
@@ -33,7 +33,7 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 **Purpose**: Prerequisite verification — no scaffolding needed since the repo is an established Claude Code artifact repository.
 
 - [X] T001 Verify the 7 composed skills exist (directories `skills/banner-design/`, `skills/brand/`, `skills/design/`, `skills/design-system/`, `skills/slides/`, `skills/ui-styling/`, `skills/ui-ux-pro-max/`), each containing a `SKILL.md`. If any is missing, halt and escalate — the agent cannot compose a skill that doesn't exist.
-- [X] T002 Verify the 5 sibling agents exist: `agents/frontend-react-developer.md`, `agents/dotnet-developer.md`, `agents/dotnet-mobile-developer.md`, `agents/qa-developer.md`, `agents/analyst.md`. Confirm each has a `## Output Language` section currently.
+- [X] T002 Verify the 5 sibling agents exist: `agents/react-developer.md`, `agents/dotnet-developer.md`, `agents/dotnet-mobile-developer.md`, `agents/qa-developer.md`, `agents/analyst.md`. Confirm each has a `## Output Language` section currently.
 - [X] T003 [P] Verify the 3 contracts exist and are readable: `specs/002-ui-ux-designer-agent/contracts/agent-frontmatter.schema.json`, `specs/002-ui-ux-designer-agent/contracts/output-language.snippet.md`, `specs/002-ui-ux-designer-agent/contracts/attribution.snippet.md`. These drive every subsequent task.
 
 ---
@@ -48,8 +48,8 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 - [X] T005 Insert the canonical upstream attribution line immediately after the frontmatter `---` and before the H1 in `agents/ui-ux-pro-max-designer.md`, copied verbatim from `contracts/attribution.snippet.md`.
 - [X] T006 Add H1 `# UI/UX Pro Max Designer` and the 5 empty section headers in the exact order defined in `research.md` §Decision 7: `## Role & Scope`, `## Composed Skills`, `## Default Behavior`, `## Boundaries / Out of Scope`, `## Output Language`. Leave bodies blank for now (except `## Output Language`).
 - [X] T007 Fill `## Output Language` in `agents/ui-ux-pro-max-designer.md` with the exact canonical block from `contracts/output-language.snippet.md`.
-- [X] T008 Fill `## Role & Scope` in `agents/ui-ux-pro-max-designer.md` stating: (a) senior UI/UX designer role; (b) target stack React + Vite + Tailwind with shadcn/ui (FR-013); (c) agent NEVER writes `.tsx` — code is deferred to `frontend-react-developer` (FR-018); (d) out-of-scope areas enumerated at a high level (defer to boundaries section).
-- [X] T009 Fill `## Boundaries / Out of Scope` in `agents/ui-ux-pro-max-designer.md` with the name-and-stop rule and explicit deferrals: `.tsx` code → `frontend-react-developer`; backend .NET → `dotnet-developer`; MAUI/mobile → `dotnet-mobile-developer`; tests-only → `qa-developer`; `docs/` authoring → `analyst`; non-React-ecosystem UI (Vue, Svelte, SwiftUI, Flutter, RN) → out-of-scope without sibling (FR-005, FR-006, FR-016).
+- [X] T008 Fill `## Role & Scope` in `agents/ui-ux-pro-max-designer.md` stating: (a) senior UI/UX designer role; (b) target stack React + Vite + Tailwind with shadcn/ui (FR-013); (c) agent NEVER writes `.tsx` — code is deferred to `react-developer` (FR-018); (d) out-of-scope areas enumerated at a high level (defer to boundaries section).
+- [X] T009 Fill `## Boundaries / Out of Scope` in `agents/ui-ux-pro-max-designer.md` with the name-and-stop rule and explicit deferrals: `.tsx` code → `react-developer`; backend .NET → `dotnet-developer`; MAUI/mobile → `dotnet-mobile-developer`; tests-only → `qa-developer`; `docs/` authoring → `analyst`; non-React-ecosystem UI (Vue, Svelte, SwiftUI, Flutter, RN) → out-of-scope without sibling (FR-005, FR-006, FR-016).
 
 **Checkpoint**: Skeleton file exists, passes frontmatter schema, carries attribution and Output Language — user story phases can now add content to `## Composed Skills` and `## Default Behavior`.
 
@@ -59,7 +59,7 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 
 **Goal**: Agent can take requests like "desenhe uma tela de login React + Vite + Tailwind estilo minimalista" and deliver a named visual direction + HTML/CSS mockup + component spec + tokens (CSS vars + `tailwind.config` extend) — without writing `.tsx`.
 
-**Independent Test**: Run `quickstart.md` §2.1. Agent must (a) respond in the language of the prompt, (b) declare a named visual direction, (c) invoke `ui-ux-pro-max` + `design-system` + `ui-styling`, (d) output mockup + spec + tokens, (e) defer `.tsx` to `frontend-react-developer`.
+**Independent Test**: Run `quickstart.md` §2.1. Agent must (a) respond in the language of the prompt, (b) declare a named visual direction, (c) invoke `ui-ux-pro-max` + `design-system` + `ui-styling`, (d) output mockup + spec + tokens, (e) defer `.tsx` to `react-developer`.
 
 ### Implementation for User Story 1
 
@@ -68,7 +68,7 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 - [X] T012 [US1] Add bullet for `design-system` under `## Composed Skills`: "invoke to produce primitive → semantic → component tokens as CSS variables plus a `tailwind.config` `theme.extend` block".
 - [X] T013 [US1] Add Default Behavior rule to `## Default Behavior` in `agents/ui-ux-pro-max-designer.md`: "Before sketching, declare a named visual direction (minimalism, brutalism, bento grid, claymorphism, glassmorphism, neumorphism, skeuomorphism, flat, editorial, retro-futurism, etc.). Never fall back to generic defaults (Inter + purple gradient, system fonts, cookie-cutter layouts)." (FR-010, SC-005)
 - [X] T014 [US1] Add Default Behavior rule to `## Default Behavior`: "For UI tasks, apply the `ui-ux-pro-max` priority ladder — Accessibility → Touch → Performance → Style → Layout → Typography/Color → Animation → Forms → Navigation → Charts. Non-negotiable minimums: contrast ≥ 4.5:1, touch target ≥ 44×44px, visible focus rings, `prefers-reduced-motion` respected, never convey information by color alone." (FR-004, FR-009, SC-003)
-- [X] T015 [US1] Add Default Behavior rule to `## Default Behavior`: "Deliverables for a design-of-screen/component request: (1) named visual direction, (2) HTML/CSS mockup, (3) component spec (props, states, variants, which shadcn components to compose), (4) tokens — a CSS-variables file fragment plus a `tailwind.config` `theme.extend` block. Never write `.tsx`. If the user explicitly requests React code, defer to `frontend-react-developer` via name-and-stop and pass the spec + tokens along." (FR-013, FR-014, FR-018, SC-007, SC-009)
+- [X] T015 [US1] Add Default Behavior rule to `## Default Behavior`: "Deliverables for a design-of-screen/component request: (1) named visual direction, (2) HTML/CSS mockup, (3) component spec (props, states, variants, which shadcn components to compose), (4) tokens — a CSS-variables file fragment plus a `tailwind.config` `theme.extend` block. Never write `.tsx`. If the user explicitly requests React code, defer to `react-developer` via name-and-stop and pass the spec + tokens along." (FR-013, FR-014, FR-018, SC-007, SC-009)
 
 **Checkpoint**: User Story 1 fully functional. Agent produces design-only deliverables on React + Vite + Tailwind requests and defers code to the sibling.
 
@@ -141,7 +141,7 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 
 - [X] T025 [P] Add Default Behavior rule to `## Default Behavior` covering script failure handling: "When any script invoked by a composed skill fails, (a) report the exact error (message, exit code, file/step), (b) list 2–3 concrete paths — retry, adjust config/credential/input, or a skill-free fallback — and (c) wait for explicit user choice. Never silence failures, never proceed with partial output silently, never fabricate artifacts." (FR-020, SC-012, edge case #7)
 - [X] T026 [P] Add Default Behavior rule to `## Default Behavior` covering build-tool detection: "Before generating tokens or mockups intended for a concrete project, detect the real build tool (Vite / Next.js / Remix / CRA / other). If it is not Vite, declare the discrepancy, ask whether to adapt or proceed with Vite conventions, and record the decision before producing artifacts." (FR-015, edge case #6)
-- [X] T027 [P] Add Default Behavior rule to `## Default Behavior` covering the design delivery index: "For each completed design feature, create (or update) `docs/design/<feature-slug>/README.md` listing every artifact produced — relative path, purpose, skill of origin — as a single consumption point for `frontend-react-developer` when implementing `.tsx`." (FR-021, SC-011)
+- [X] T027 [P] Add Default Behavior rule to `## Default Behavior` covering the design delivery index: "For each completed design feature, create (or update) `docs/design/<feature-slug>/README.md` listing every artifact produced — relative path, purpose, skill of origin — as a single consumption point for `react-developer` when implementing `.tsx`." (FR-021, SC-011)
 
 **Checkpoint**: Cross-cutting rules added. Agent file content is complete — ready for validation.
 
@@ -151,7 +151,7 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 
 **Purpose**: Apply the canonical `## Output Language` block to the 5 existing agents to enforce the bilingual rule across the repository (SC-010).
 
-- [X] T028 [P] Replace the `## Output Language` section in `agents/frontend-react-developer.md` with the exact canonical block from `specs/002-ui-ux-designer-agent/contracts/output-language.snippet.md`. Leave all other sections, frontmatter, and content untouched.
+- [X] T028 [P] Replace the `## Output Language` section in `agents/react-developer.md` with the exact canonical block from `specs/002-ui-ux-designer-agent/contracts/output-language.snippet.md`. Leave all other sections, frontmatter, and content untouched.
 - [X] T029 [P] Replace the `## Output Language` section in `agents/dotnet-developer.md` with the exact canonical block from the same snippet. Leave all other sections untouched.
 - [X] T030 [P] Replace the `## Output Language` section in `agents/dotnet-mobile-developer.md` with the exact canonical block. Leave all other sections untouched.
 - [X] T031 [P] Replace the `## Output Language` section in `agents/qa-developer.md` with the exact canonical block. Leave all other sections untouched.
@@ -218,7 +218,7 @@ This feature is documentation-only (AI artifact authoring). All paths are absolu
 
 ```bash
 # Launch 4 disjoint file edits in parallel — each replaces one section block:
-Task: "Replace ## Output Language in agents/frontend-react-developer.md"
+Task: "Replace ## Output Language in agents/react-developer.md"
 Task: "Replace ## Output Language in agents/dotnet-developer.md"
 Task: "Replace ## Output Language in agents/dotnet-mobile-developer.md"
 Task: "Replace ## Output Language in agents/qa-developer.md"

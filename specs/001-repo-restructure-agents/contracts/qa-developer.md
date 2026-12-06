@@ -20,7 +20,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Task, Skill
 
 ## Required Boundaries / Out of Scope bullets
 
-- Production code (non-test) changes — defer to `dotnet-developer`, `dotnet-mobile-developer`, or `frontend-react-developer` depending on the target layer.
+- Production code (non-test) changes — defer to `dotnet-developer`, `dotnet-mobile-developer`, or `react-developer` depending on the target layer.
 - Writing integration tests that require infrastructure not declared in `dotnet-test` — call out the gap and defer to the feature owner.
 - Authoring documentation in `docs/` — defer to `analyst`.
 

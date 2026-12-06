@@ -67,7 +67,7 @@ specs/001-repo-restructure-agents/
 │   ├── agent-schema.md         # Shared frontmatter schema + body contract
 │   ├── dotnet-developer.md
 │   ├── dotnet-mobile-developer.md
-│   ├── frontend-react-developer.md
+│   ├── react-developer.md
 │   ├── qa-developer.md
 │   └── analyst.md
 ├── checklists/
@@ -84,7 +84,7 @@ awesome-ai-skills/
 │   ├── analyst.md                # NEW — PT-BR default docs author
 │   ├── dotnet-mobile-developer.md# NEW — MAUI-focused
 │   ├── dotnet-developer.md# NEW — backend/web
-│   ├── frontend-react-developer.md # NEW — React/TS
+│   ├── react-developer.md # NEW — React/TS
 │   └── qa-developer.md           # NEW — xUnit tests
 ├── commands/                     # NEW — canonical folder (empty + README.md)
 │   └── README.md

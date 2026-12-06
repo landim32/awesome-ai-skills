@@ -26,7 +26,7 @@ tools: Read, Grep, Glob, Bash, Write, Edit, Task, Skill
 ## Required Boundaries / Out of Scope bullets
 
 - .NET MAUI or mobile-specific concerns (XAML, ViewModels, Shell, SQLite on-device) — defer to `dotnet-mobile-developer`.
-- React / TypeScript / frontend UI — defer to `frontend-react-developer`.
+- React / TypeScript / frontend UI — defer to `react-developer`.
 - Test-only work on an existing backend class (no production code changes) — defer to `qa-developer`.
 - Authoring documentation in `docs/` — defer to `analyst`.
 

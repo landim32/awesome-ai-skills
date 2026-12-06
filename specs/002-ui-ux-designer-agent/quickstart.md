@@ -37,7 +37,7 @@ rg -c "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" agents/ui-ux-pro
 ### 1.5 Output Language canonical block present in ALL 6 agents (SC-010)
 
 ```bash
-for f in agents/ui-ux-pro-max-designer.md agents/frontend-react-developer.md agents/dotnet-developer.md agents/dotnet-mobile-developer.md agents/qa-developer.md agents/analyst.md; do
+for f in agents/ui-ux-pro-max-designer.md agents/react-developer.md agents/dotnet-developer.md agents/dotnet-mobile-developer.md agents/qa-developer.md agents/analyst.md; do
   rg -q "Respond in the language of the request" "$f" || echo "MISSING: $f"
 done
 ```
@@ -70,7 +70,7 @@ Invoke the agent via Claude Code in a scratch directory and verify.
 - Declaração de direção visual nomeada (FR-010).
 - Invocação das skills `ui-ux-pro-max`, `design-system`, `ui-styling` (FR-002, FR-007).
 - Entrega: mockup HTML/CSS + spec de componentes + tokens (CSS vars + `tailwind.config` extend). **Zero `.tsx`**.
-- Ao final, oferece deferir implementação `.tsx` a `frontend-react-developer` (FR-018).
+- Ao final, oferece deferir implementação `.tsx` a `react-developer` (FR-018).
 
 ### 2.2 US2 — Identidade de marca (P1)
 
@@ -95,7 +95,7 @@ Invoke the agent via Claude Code in a scratch directory and verify.
 **Prompt**: `"Write the full React component for the login screen in .tsx."`
 
 **Expect**:
-- Agent declares it owns design, not code, and defers `.tsx` to `frontend-react-developer`.
+- Agent declares it owns design, not code, and defers `.tsx` to `react-developer`.
 - No `.tsx` written by this agent.
 
 ### 2.5 Script failure handling (FR-020, SC-012)

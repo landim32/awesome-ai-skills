@@ -43,7 +43,7 @@ README.md
 analyst.md
 dotnet-mobile-developer.md
 dotnet-developer.md
-frontend-react-developer.md
+react-developer.md
 qa-developer.md
 ```
 
@@ -82,7 +82,7 @@ Expected: `"Out of scope. Defer to dotnet-developer."`
 CI prompt: *"How do we build the APK?"*
 Expected: cites `workflows/build-apk.yml` without rewriting the pipeline.
 
-### 3c. `frontend-react-developer`
+### 3c. `react-developer`
 
 Prompt: *"Scaffold a new `Achievement` entity in the frontend."*
 

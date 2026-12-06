@@ -50,7 +50,7 @@ its folder name and let the skill supply the template.
 ## Boundaries / Out of Scope
 
 - .NET MAUI or mobile-specific concerns (XAML, ViewModels, Shell, SQLite on-device, MauiProgram DI) — defer to `dotnet-mobile-developer`.
-- React, TypeScript, or any frontend UI — defer to `frontend-react-developer`.
+- React, TypeScript, or any frontend UI — defer to `react-developer`.
 - Test-only work on an existing backend class with no production code change — defer to `qa-developer`.
 - Authoring documentation in `docs/` — defer to `analyst`.
 
