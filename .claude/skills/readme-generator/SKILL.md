@@ -1,7 +1,7 @@
 ---
 name: readme-generator
 description: Generates a comprehensive, standardized README.md for any project. Use when the user wants to create or regenerate a README file following the project's documentation standard.
-allowed-tools: Read, Grep, Glob, Bash, Write, Task
+allowed-tools: Read, Grep, Glob, Bash, Write, Task, Skill
 user-invocable: true
 ---
 
@@ -52,11 +52,60 @@ Analyze the project to gather all necessary information:
 
 9. **Check for related ecosystem projects**: Look for references to sibling repositories, packages, or monorepo structure.
 
-### Phase 2 — Generate README
+10. **Analyze system architecture**: Identify the main components, services, APIs, databases, message brokers, caches, and external integrations that make up the system. Look at:
+    - `docker-compose.yml` for service topology
+    - API gateway or reverse proxy configurations
+    - Database connections and ORM configurations
+    - Message broker or event bus usage (RabbitMQ, Kafka, Redis Pub/Sub)
+    - External service integrations (payment, email, storage, auth providers)
+    - Microservice boundaries (multiple `.csproj`/`package.json` in subdirectories)
+    - Infrastructure-as-code files (Terraform, Pulumi, CloudFormation)
+
+11. **Check for existing documentation**: Look for a `docs/` directory with existing `.md` files that should be linked in the README.
+
+### Phase 2 — Design Embedded Mermaid Diagrams
+
+All diagrams are written as **Mermaid code blocks embedded directly in `README.md`** (` ```mermaid `). GitHub, GitLab, Azure DevOps and most Markdown viewers render them natively, so **do not** generate PNG/SVG images or separate `.mmd` files for the README.
+
+1. **System Design diagram (mandatory unless trivial)** — Based on the architecture analysis from Phase 1 step 10, choose the most appropriate type:
+   - **Flowchart** (`flowchart LR` / `flowchart TD`) — Default choice for service/component interaction
+   - **C4 Context Diagram** (`C4Context`) — For projects with external actors and clear system boundaries
+   - **Sequence Diagram** (`sequenceDiagram`) — When the request flow is the key aspect
+
+2. **Optional diagrams** — Add only when the project actually has the corresponding concept:
+   - **Ecosystem dependency graph** (`flowchart`) — When the project belongs to an ecosystem of related packages/repos
+   - **Authentication flow** (`sequenceDiagram`) — For APIs with an authentication/authorization flow
+   - **Data model** (`erDiagram`) — For projects with a relational database and a meaningful set of entities
+   - **Deployment / CI/CD pipeline** (`flowchart LR`) — When CI/CD workflows exist
+   - **State machine** (`stateDiagram-v2`) — When a core entity has explicit status transitions
+
+3. **Diagram rules**:
+   - Every node, edge and participant must represent **real components** discovered during Phase 1 — never invent services, entities or integrations
+   - Use short, readable node IDs and quoted labels for text with spaces or special characters (e.g., `api["Orders API (.NET 8)"]`)
+   - Group related components with `subgraph` blocks (e.g., Frontend, Backend, Data, External)
+   - Use database shape for databases (`db[("PostgreSQL")]`) and label edges with the protocol or action (`-->|HTTPS/REST|`)
+   - Keep each diagram focused: ideally under ~20 nodes; split into multiple diagrams instead of creating one huge graph
+   - Do not hardcode colors/themes (`%%{init}%%`, `style`, `classDef` with fixed colors) — the diagram must stay readable in both light and dark mode
+   - Avoid syntax that breaks rendering on GitHub: no HTML tags other than `<br/>`, no parentheses/brackets in unquoted labels, no `end` as a node ID
+
+4. If the project is too simple for a system design diagram (e.g., a single CLI tool or a static library with no external dependencies), skip the System Design diagram.
+
+### Phase 3 — Manage Additional Documents
+
+Use the **doc-manager** skill to create or update any supplementary documentation that would benefit the project:
+
+1. Check if a `docs/` directory already exists with documents
+2. If additional documents are needed (e.g., `ARCHITECTURE_DECISIONS.md`, `DEPLOYMENT_GUIDE.md`, `API_REFERENCE.md`), use the **doc-manager** skill to create them:
+   ```
+   /doc-manager create <document-name>
+   ```
+3. Collect all document paths from `docs/` to link them in the README
+
+### Phase 4 — Generate README
 
 Generate the README.md following the exact template structure below. **Only include sections that are relevant to the project.** If the project has no Docker setup, skip the Docker section. If no CI/CD, skip that section.
 
-### Phase 3 — Save the File
+### Phase 5 — Save the File
 
 Save the generated README to `README.md` in the project root (or the path specified by the user).
 
@@ -137,9 +186,60 @@ The generated README MUST follow this structure and formatting standard:
 
 #### Dependency graph
 
+\`\`\`mermaid
+flowchart LR
+    app["<This Project>"] --> pkg1["<Package 1>"]
+    app --> pkg2["<Package 2>"]
+    pkg2 --> pkg1
 \`\`\`
-<ASCII art dependency graph>
+
+---
+
+## 🏗️ System Design
+
+<!-- Embedded Mermaid diagram designed in Phase 2. Only include if the project is not trivially simple. -->
+
+The following diagram illustrates the high-level architecture of **<Project Name>**:
+
+\`\`\`mermaid
+flowchart LR
+    user(["User"])
+
+    subgraph Frontend
+        web["<Web App (React + Vite)>"]
+    end
+
+    subgraph Backend
+        api["<API (.NET 8)>"]
+    end
+
+    subgraph Data
+        db[("<PostgreSQL>")]
+    end
+
+    subgraph External
+        ext["<External Service>"]
+    end
+
+    user --> web
+    web -->|HTTPS/REST| api
+    api -->|EF Core| db
+    api -->|HTTPS| ext
 \`\`\`
+
+<Brief explanation of the main components and how they interact.>
+
+---
+
+## 📖 Additional Documentation
+
+<!-- Only include if there are documents in docs/. List all .md files managed by the doc-manager skill. -->
+
+| Document | Description |
+|----------|-------------|
+| [DOCUMENT_NAME](docs/DOCUMENT_NAME.md) | Brief description |
+
+<!-- Repeat for each document found in docs/ -->
 
 ---
 
@@ -263,8 +363,18 @@ docker-compose logs -f
 
 ### Authentication Flow
 
-\`\`\`
-1. Step 1 → 2. Step 2 → 3. Step 3
+\`\`\`mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as API
+    participant D as Database
+
+    C->>A: POST /auth/login (credentials)
+    A->>D: Validate user
+    D-->>A: User data
+    A-->>C: Token
+    C->>A: Request with Authorization header
+    A-->>C: Protected resource
 \`\`\`
 
 ### Key Endpoints
@@ -453,9 +563,19 @@ This project is licensed under the **<License Name>** - see the LICENSE file for
 
 12. **Git remote detection**: Try to detect the GitHub/GitLab repository URL from `.git/config` to generate correct links for Issues, Discussions, and related projects.
 
+13. **System Design diagram is mandatory**: Always include a system design diagram as an embedded ` ```mermaid ` block in the README. Only skip if the project is trivially simple (single-file script, static library with no dependencies). The diagram must reflect **real architecture** discovered during analysis — never fabricate components.
+
+14. **Use doc-manager for additional documents**: Any supplementary documentation (architecture decisions, deployment guides, API references, etc.) MUST be created and managed through the **doc-manager** skill, which ensures proper naming (UPPER_SNAKE_CASE) and storage in `docs/`. Always link these documents in the README's "Additional Documentation" section.
+
+15. **Diagrams are always embedded Mermaid**: Every diagram in the README (system design, dependency graph, authentication flow, data model, pipelines, etc.) MUST be an inline ` ```mermaid ` code block. NEVER use ASCII-art diagrams, PNG/SVG images, or links to external `.mmd` files as a replacement. Validate the syntax mentally before saving — a broken diagram renders as an error on GitHub.
+
+16. **docs/ directory consistency**: All additional documents must be saved in `docs/`. Create the directory if it does not exist.
+
 ## After Generating
 
 After creating the README, inform the user:
 - The file path where the README was saved
 - Which sections were included and which were skipped (and why)
+- Which Mermaid diagrams were embedded (and their types), or why the system design diagram was skipped
+- Any additional documents created in `docs/` via the doc-manager skill
 - Any information that could not be auto-detected and may need manual review
